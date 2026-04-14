@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamBlitz — Diploma IT Fast Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="nav-brand">
+    <span class="brand-icon">⚡</span>
+    <span class="brand-text">ExamBlitz</span>
+    <span class="brand-sub">Diploma IT · April 2026</span>
+  </div>
+  <div class="nav-actions">
+    <div class="countdown-badge" id="countdown-badge">Loading...</div>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <span>📚 Navigation</span>
+    <button class="sidebar-close" id="sidebarClose">✕</button>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#home" class="nav-link active" data-section="home">🏠 Home</a>
+    <div class="nav-group">
+      <span class="nav-group-label">16 Apr · Thu</span>
+      <a href="#android" class="nav-link" data-section="android">📱 Android Dev</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">20 Apr · Mon</span>
+      <a href="#netsec" class="nav-link" data-section="netsec">🔒 Network Security</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">22 Apr · Wed</span>
+      <a href="#ai" class="nav-link" data-section="ai">🤖 Artificial Intelligence</a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-group-label">24 Apr · Fri</span>
+      <a href="#dm" class="nav-link" data-section="dm">📣 Digital Marketing</a>
+    </div>
+  </nav>
+  <div class="progress-section">
+    <div class="progress-label">Study Progress</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+    <div class="progress-text" id="progressText">0 / 0 topics read</div>
+  </div>
+</aside>
+
+<!-- SIDEBAR TOGGLE -->
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+<!-- MAIN CONTENT -->
+<main class="main-content" id="mainContent">
+
+  <!-- ===== HOME PAGE ===== -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <h1 class="hero-title">Last-Minute<br><span class="accent">Revision Weapon</span></h1>
+      <p class="hero-sub">4 subjects · 5 days · Exam-focused only. No fluff. No long paragraphs.</p>
+      <div class="exam-timeline">
+        <div class="timeline-item">
+          <div class="tl-date">Apr 16</div>
+          <div class="tl-subject">📱 Android</div>
+          <div class="tl-days" id="days-android"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-date">Apr 20</div>
+          <div class="tl-subject">🔒 Net Security</div>
+          <div class="tl-days" id="days-netsec"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-date">Apr 22</div>
+          <div class="tl-subject">🤖 AI</div>
+          <div class="tl-days" id="days-ai"></div>
+        </div>
+        <div class="timeline-item">
+          <div class="tl-date">Apr 24</div>
+          <div class="tl-subject">📣 Digital Mktg</div>
+          <div class="tl-days" id="days-dm"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subject-grid">
+      <div class="subject-card" onclick="showSection('android')">
+        <div class="card-emoji">📱</div>
+        <div class="card-info">
+          <h3>Android Application Development</h3>
+          <p>Activity lifecycle · Intents · SQLite · UI</p>
+          <div class="card-meta">
+            <span class="exam-date">📅 16 Apr (Thu)</span>
+            <span class="chapter-count">5 Chapters</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="subject-card" onclick="showSection('netsec')">
+        <div class="card-emoji">🔒</div>
+        <div class="card-info">
+          <h3>Network Security & Cryptography</h3>
+          <p>RSA · DES · SSL/TLS · Attacks · OS Security</p>
+          <div class="card-meta">
+            <span class="exam-date">📅 20 Apr (Mon)</span>
+            <span class="chapter-count">6 Chapters</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="subject-card" onclick="showSection('ai')">
+        <div class="card-emoji">🤖</div>
+        <div class="card-info">
+          <h3>Artificial Intelligence</h3>
+          <p>ML types · Agents · Search · Knowledge Rep</p>
+          <div class="card-meta">
+            <span class="exam-date">📅 22 Apr (Wed)</span>
+            <span class="chapter-count">5 Chapters</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="subject-card" onclick="showSection('dm')">
+        <div class="card-emoji">📣</div>
+        <div class="card-info">
+          <h3>Digital Marketing</h3>
+          <p>SEO · SMM · Email Marketing · Analytics</p>
+          <div class="card-meta">
+            <span class="exam-date">📅 24 Apr (Fri)</span>
+            <span class="chapter-count">4 Chapters</span>
+          </div>
+        </div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h4>⚡ Quick Tips</h4>
+      <ul>
+        <li>Click any question to expand the answer</li>
+        <li>🔥 = Most likely in exam · ⭐ = Important</li>
+        <li>Track topics read with the progress bar</li>
+        <li>2M = 2 Mark · 3M = 3 Mark · 4M = 4 Mark</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== ANDROID ===== -->
+  <section id="android" class="page">
+    <div class="section-header">
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+      <div>
+        <h2>📱 Android Application Development</h2>
+        <p class="section-meta">Exam: 16 Apr (Thu) · 10:30 AM · 150 min · Code: 03610361</p>
+      </div>
+    </div>
+
+    <!-- Chapter Index -->
+    <div class="chapter-index">
+      <h4>📋 Quick Chapter Index</h4>
+      <div class="chapter-pills">
+        <a href="#and-ch1" class="pill">1. Intro to Android</a>
+        <a href="#and-ch2" class="pill">2. Android Architecture</a>
+        <a href="#and-ch3" class="pill">3. UI Design Fundamentals</a>
+        <a href="#and-ch4" class="pill">4. Advanced UI Programming</a>
+        <a href="#and-ch5" class="pill">5. SQLite Database</a>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <div class="chapter-block" id="and-ch1">
+      <div class="chapter-title">Chapter 1: Introduction to Android <span class="weight-badge">W: 20%</span></div>
+      <div class="topic-list">
+        <span>Basics of Android</span><span>Android Versions</span><span>DVM</span>
+        <span>Android SDK</span><span>Eclipse Emulators</span><span>Android AVD</span>
+        <span>Features & Limitations</span><span>Open Handset Alliance</span>
+      </div>
+
+      <div class="qsection-label">⭐ Important Questions</div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Android? Define it.</div>
+            <div class="q-body">
+              <ul>
+                <li>Android = open-source mobile OS by Google</li>
+                <li>Based on Linux kernel</li>
+                <li>Used for smartphones, tablets, smartwatches</li>
+                <li>Developed by Open Handset Alliance (OHA)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is DVM?</div>
+            <div class="q-body">
+              <ul>
+                <li>DVM = Dalvik Virtual Machine</li>
+                <li>Android's own JVM (not standard Java JVM)</li>
+                <li>Runs .dex (Dalvik Executable) files</li>
+                <li>Optimized for mobile — low memory, low power</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Open Handset Alliance?</div>
+            <div class="q-body">
+              <ul>
+                <li>OHA = group of 84+ technology companies</li>
+                <li>Led by Google</li>
+                <li>Created Android platform</li>
+                <li>Goal: open standards for mobile devices</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Features of Android</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Open Source</b> – Free, customizable</li>
+                <li><b>Multi-tasking</b> – Run multiple apps</li>
+                <li><b>Connectivity</b> – WiFi, Bluetooth, 4G/5G</li>
+                <li><b>Rich Media</b> – MP3, MP4, JPEG support</li>
+                <li><b>Google Play Store</b> – Millions of apps</li>
+                <li><b>NFC, GPS, Camera</b> support built-in</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Android AVD?</div>
+            <div class="q-body">
+              <ul>
+                <li>AVD = Android Virtual Device</li>
+                <li>An emulator — simulates real Android phone on PC</li>
+                <li>Used for testing apps without real device</li>
+                <li>Created using Android SDK's AVD Manager</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Advantages and Disadvantages of Android</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Advantages ✅</th><th>Disadvantages ❌</th></tr>
+                <tr><td>Open source & free</td><td>Battery drain</td></tr>
+                <tr><td>Large app store</td><td>Security vulnerabilities</td></tr>
+                <tr><td>Customizable UI</td><td>Fragmentation across versions</td></tr>
+                <tr><td>Multi-tasking</td><td>Slow OS updates on older phones</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 2 -->
+    <div class="chapter-block" id="and-ch2">
+      <div class="chapter-title">Chapter 2: Android Architecture <span class="weight-badge">W: 18%</span></div>
+      <div class="topic-list">
+        <span>Linux Kernel</span><span>Libraries</span><span>Android Runtime</span>
+        <span>Application Framework</span><span>Applications Layer</span>
+        <span>Android Debug Bridge</span><span>Permission Model</span>
+      </div>
+
+      <div class="qsection-label">⭐ Important Questions</div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Layers of Android Architecture</div>
+            <div class="q-body">
+              <ol>
+                <li><b>Linux Kernel</b> – Hardware drivers, memory, power</li>
+                <li><b>Libraries + Android Runtime</b> – C/C++ libs, DVM/ART</li>
+                <li><b>Application Framework</b> – APIs for developers</li>
+                <li><b>Applications</b> – Phone, SMS, Browser apps</li>
+              </ol>
+              <div class="flash-note">💡 Remember: Bottom to Top = Linux → Libraries → Framework → Apps</div>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Android Debug Bridge (ADB)?</div>
+            <div class="q-body">
+              <ul>
+                <li>ADB = command-line tool for Android debugging</li>
+                <li>Connects PC to Android device/emulator</li>
+                <li>Used to install APKs, view logs, run shell commands</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Explain Android Architecture in detail</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Layer 1 – Linux Kernel:</b> Core. Handles hardware (camera, WiFi, Bluetooth), memory management, process management</li>
+                <li><b>Layer 2 – Libraries:</b> SQLite, OpenGL, Media, SSL etc. Written in C/C++</li>
+                <li><b>Layer 2 – Android Runtime:</b> DVM/ART runs Java code. Core Java libraries included</li>
+                <li><b>Layer 3 – Application Framework:</b> Activity Manager, Content Providers, Notification Manager, Resource Manager</li>
+                <li><b>Layer 4 – Applications:</b> Built-in (Phone, SMS) and user-installed apps</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 3 -->
+    <div class="chapter-block" id="and-ch3">
+      <div class="chapter-title">Chapter 3: Fundamentals of UI Design <span class="weight-badge">W: 20%</span></div>
+      <div class="topic-list">
+        <span>Application Components</span><span>Intent</span><span>Activities</span>
+        <span>Broadcast Receivers</span><span>Services</span><span>Manifest</span>
+        <span>Layouts</span><span>GUI Objects</span>
+      </div>
+
+      <div class="qsection-label">⭐ Important Questions</div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is an Intent in Android?</div>
+            <div class="q-body">
+              <ul>
+                <li>Intent = message to request action from another component</li>
+                <li><b>Explicit Intent:</b> targets specific component (e.g., open Activity A)</li>
+                <li><b>Implicit Intent:</b> system finds suitable component (e.g., open camera)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is AndroidManifest.xml?</div>
+            <div class="q-body">
+              <ul>
+                <li>Configuration file for every Android app</li>
+                <li>Declares Activities, Services, Permissions, Receivers</li>
+                <li>Must declare every component used in app</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is a Broadcast Receiver?</div>
+            <div class="q-body">
+              <ul>
+                <li>Component that listens for system-wide broadcasts</li>
+                <li>Examples: battery low, SMS received, boot completed</li>
+                <li>Runs short code in response to events</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 4 Main Components of Android App</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Component</th><th>Purpose</th></tr>
+                <tr><td>Activity</td><td>Single screen with UI</td></tr>
+                <tr><td>Service</td><td>Background task (no UI)</td></tr>
+                <tr><td>Broadcast Receiver</td><td>Listen to system events</td></tr>
+                <tr><td>Content Provider</td><td>Share data between apps</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Types of Layouts in Android</div>
+            <div class="q-body">
+              <ul>
+                <li><b>LinearLayout</b> – Horizontal or vertical arrangement</li>
+                <li><b>RelativeLayout</b> – Position relative to parent/siblings</li>
+                <li><b>ConstraintLayout</b> – Flexible, drag-and-drop in Studio</li>
+                <li><b>FrameLayout</b> – Stack views on top of each other</li>
+                <li><b>TableLayout</b> – Rows and columns</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Activity Lifecycle — MOST IMPORTANT</div>
+            <div class="q-body">
+              <div class="lifecycle-diagram">
+                <div class="lc-step">onCreate()</div>
+                <div class="lc-arrow">↓</div>
+                <div class="lc-step">onStart()</div>
+                <div class="lc-arrow">↓</div>
+                <div class="lc-step">onResume() ← <em>App Visible & Active</em></div>
+                <div class="lc-arrow">↓</div>
+                <div class="lc-step">onPause() ← <em>Another app comes</em></div>
+                <div class="lc-arrow">↓</div>
+                <div class="lc-step">onStop()</div>
+                <div class="lc-arrow">↓</div>
+                <div class="lc-step">onDestroy() ← <em>App killed</em></div>
+              </div>
+              <ul style="margin-top:10px">
+                <li><b>onCreate</b> – App created, UI setup</li>
+                <li><b>onResume</b> – User interacting with app</li>
+                <li><b>onPause</b> – Partially hidden, save data here</li>
+                <li><b>onStop</b> – Fully hidden</li>
+                <li><b>onDestroy</b> – App closed/killed</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 4 -->
+    <div class="chapter-block" id="and-ch4">
+      <div class="chapter-title">Chapter 4: Advanced UI Programming <span class="weight-badge">W: 20%</span></div>
+      <div class="topic-list">
+        <span>Event Handling</span><span>Splash Screen</span><span>Activity Lifecycle</span>
+        <span>Threads</span><span>Android Menu</span><span>Themes</span>
+        <span>Toast</span><span>ListView & Adapters</span><span>AlertDialog</span>
+      </div>
+
+      <div class="qsection-label">⭐ Important Questions</div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Toast in Android?</div>
+            <div class="q-body">
+              <ul>
+                <li>Toast = small popup message shown briefly</li>
+                <li>Disappears automatically</li>
+                <li>Code: <code>Toast.makeText(this, "Hello", Toast.LENGTH_SHORT).show();</code></li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is AlertDialog?</div>
+            <div class="q-body">
+              <ul>
+                <li>Popup dialog requiring user action</li>
+                <li>Has: Title, Message, Buttons (OK/Cancel)</li>
+                <li>Created using AlertDialog.Builder class</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Types of Menus in Android</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Options Menu</b> – Top right (3 dots)</li>
+                <li><b>Context Menu</b> – Long press on view</li>
+                <li><b>Popup Menu</b> – Anchored to a view</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is ListView and Adapter? Explain.</div>
+            <div class="q-body">
+              <ul>
+                <li><b>ListView</b> = scrollable list of items in UI</li>
+                <li><b>Adapter</b> = bridge between data and ListView</li>
+                <li>Types of Adapters:
+                  <ul>
+                    <li>ArrayAdapter – simple list from array</li>
+                    <li>BaseAdapter – custom adapter for complex views</li>
+                    <li>CursorAdapter – adapter from database cursor</li>
+                  </ul>
+                </li>
+                <li>Flow: Data → Adapter → ListView → Display</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Event Handling in Android</div>
+            <div class="q-body">
+              <ul>
+                <li>Event = user action (click, touch, key press)</li>
+                <li>Event Listener = interface that waits for event</li>
+                <li>Common listeners:
+                  <ul>
+                    <li>onClick() – button click</li>
+                    <li>onLongClick() – long press</li>
+                    <li>onTouch() – touch event</li>
+                    <li>onKey() – key press</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 5 -->
+    <div class="chapter-block" id="and-ch5">
+      <div class="chapter-title">Chapter 5: Database Connectivity (SQLite) <span class="weight-badge">W: 22%</span></div>
+      <div class="topic-list">
+        <span>SQLite Concept</span><span>Database Helper Class</span>
+        <span>Android Storage APIs</span><span>Managing Data</span><span>Content Providers</span>
+      </div>
+
+      <div class="qsection-label">⭐ Important Questions</div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is SQLite in Android?</div>
+            <div class="q-body">
+              <ul>
+                <li>Lightweight relational database built into Android</li>
+                <li>Stores data locally on device</li>
+                <li>No separate server needed</li>
+                <li>Uses standard SQL queries</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is SQLiteOpenHelper?</div>
+            <div class="q-body">
+              <ul>
+                <li>Helper class to manage database creation and version</li>
+                <li>Must override: onCreate() and onUpgrade()</li>
+                <li>onCreate() – creates table first time</li>
+                <li>onUpgrade() – updates schema when version changes</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 CRUD Operations in SQLite — Android</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Operation</th><th>Method</th></tr>
+                <tr><td>Create (Insert)</td><td>db.insert(table, null, values)</td></tr>
+                <tr><td>Read (Select)</td><td>db.query() or rawQuery()</td></tr>
+                <tr><td>Update</td><td>db.update(table, values, where, args)</td></tr>
+                <tr><td>Delete</td><td>db.delete(table, where, args)</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Content Provider? Why use it?</div>
+            <div class="q-body">
+              <ul>
+                <li>Content Provider = shares app data with other apps</li>
+                <li>Standard interface for data sharing</li>
+                <li>Uses URI to identify data: content://authority/table</li>
+                <li>Example: Contacts app shares contacts via Content Provider</li>
+                <li>Methods: query(), insert(), update(), delete()</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NETWORK SECURITY ===== -->
+  <section id="netsec" class="page">
+    <div class="section-header">
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+      <div>
+        <h2>🔒 Network Security & Cryptography</h2>
+        <p class="section-meta">Exam: 20 Apr (Mon) · 10:30 AM · 150 min · Code: 03610367</p>
+      </div>
+    </div>
+
+    <div class="chapter-index">
+      <h4>📋 Quick Chapter Index</h4>
+      <div class="chapter-pills">
+        <a href="#ns-ch1" class="pill">1. Intro to Network Security</a>
+        <a href="#ns-ch2" class="pill">2. System Security</a>
+        <a href="#ns-ch3" class="pill">3. Symmetric Key Encryption</a>
+        <a href="#ns-ch4" class="pill">4. Asymmetric Key Encryption</a>
+        <a href="#ns-ch5" class="pill">5. Web Security Applications</a>
+        <a href="#ns-ch6" class="pill">6. Operating System Security</a>
+      </div>
+    </div>
+
+    <!-- NS CHAPTER 1 -->
+    <div class="chapter-block" id="ns-ch1">
+      <div class="chapter-title">Chapter 1: Introduction to Network Security <span class="weight-badge">W: 10%</span></div>
+      <div class="topic-list">
+        <span>Information Security</span><span>Security Model</span><span>Security Attacks</span>
+        <span>Cipher Model</span><span>Cryptography</span><span>Cryptanalysis</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Cryptography?</div>
+            <div class="q-body">
+              <ul>
+                <li>Science of securing communication</li>
+                <li>Converts plaintext → ciphertext (encryption)</li>
+                <li>Converts ciphertext → plaintext (decryption)</li>
+                <li>Key types: Symmetric, Asymmetric</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Cryptanalysis?</div>
+            <div class="q-body">
+              <ul>
+                <li>Art of breaking encrypted code without key</li>
+                <li>Opposite of cryptography</li>
+                <li>Used by hackers and security researchers</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Types of Security Attacks</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Passive Attacks</th><th>Active Attacks</th></tr>
+                <tr><td>Just observe/read data</td><td>Modify or disrupt data</td></tr>
+                <tr><td>Eavesdropping</td><td>Man-in-the-Middle</td></tr>
+                <tr><td>Traffic analysis</td><td>Replay, DoS, Spoofing</td></tr>
+                <tr><td>Hard to detect</td><td>Easy to detect</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">CIA Triad — Core Concepts</div>
+            <div class="q-body">
+              <ul>
+                <li><b>C – Confidentiality:</b> Data visible only to authorized users</li>
+                <li><b>I – Integrity:</b> Data not tampered or modified</li>
+                <li><b>A – Availability:</b> Data accessible when needed</li>
+              </ul>
+              <div class="flash-note">💡 Remember: CIA = Confidentiality, Integrity, Availability</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NS CHAPTER 2 -->
+    <div class="chapter-block" id="ns-ch2">
+      <div class="chapter-title">Chapter 2: System Security <span class="weight-badge">W: 17%</span></div>
+      <div class="topic-list">
+        <span>Substitution Techniques</span><span>Transposition Techniques</span>
+        <span>Symmetric Cipher Problems</span><span>Steganography</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Substitution vs Transposition Cipher</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Substitution</th><th>Transposition</th></tr>
+                <tr><td>Replace letters with other letters</td><td>Rearrange letter positions</td></tr>
+                <tr><td>Caesar Cipher</td><td>Rail-fence Cipher</td></tr>
+                <tr><td>"A" → "D" (shift 3)</td><td>HELLO → HLOEL</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Steganography?</div>
+            <div class="q-body">
+              <ul>
+                <li>Hiding data inside another file (image, audio, video)</li>
+                <li>Different from cryptography — data is hidden, not scrambled</li>
+                <li>Example: hiding text inside image pixels</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NS CHAPTER 3 -->
+    <div class="chapter-block" id="ns-ch3">
+      <div class="chapter-title">Chapter 3: Symmetric Key Encryption <span class="weight-badge">W: 17%</span></div>
+      <div class="topic-list">
+        <span>Block Cipher</span><span>Feistel Structure</span><span>DES Algorithm</span>
+        <span>Double DES</span><span>Man-in-Middle Attack</span><span>Block Cipher Modes</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is DES?</div>
+            <div class="q-body">
+              <ul>
+                <li>DES = Data Encryption Standard</li>
+                <li>Symmetric key algorithm (same key for encrypt/decrypt)</li>
+                <li>Block size: 64 bits · Key size: 56 bits</li>
+                <li>16 rounds of encryption</li>
+                <li>Now considered weak — replaced by AES</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is a Block Cipher?</div>
+            <div class="q-body">
+              <ul>
+                <li>Encrypts fixed-size blocks of data (e.g., 64 or 128 bits)</li>
+                <li>Processes entire block at once</li>
+                <li>Examples: DES, AES, Blowfish</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Symmetric vs Asymmetric Encryption</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Feature</th><th>Symmetric</th><th>Asymmetric</th></tr>
+                <tr><td>Keys</td><td>Same key (1)</td><td>Two keys (Public + Private)</td></tr>
+                <tr><td>Speed</td><td>Fast</td><td>Slow</td></tr>
+                <tr><td>Security</td><td>Less secure</td><td>More secure</td></tr>
+                <tr><td>Key sharing</td><td>Key must be shared</td><td>Only public key shared</td></tr>
+                <tr><td>Examples</td><td>DES, AES</td><td>RSA, ECC</td></tr>
+                <tr><td>Used for</td><td>Large data</td><td>Key exchange, digital sig</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Feistel Structure / Network</div>
+            <div class="q-body">
+              <ul>
+                <li>Framework used in DES and other block ciphers</li>
+                <li>Divides block into two halves: L (Left) and R (Right)</li>
+                <li>Multiple rounds of permutation and substitution</li>
+                <li>Each round: L = old R, new R = old L XOR F(old R, Key)</li>
+                <li>Decryption uses same structure — just reverse key order</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NS CHAPTER 4 -->
+    <div class="chapter-block" id="ns-ch4">
+      <div class="chapter-title">Chapter 4: Asymmetric Key Encryption <span class="weight-badge">W: 19%</span></div>
+      <div class="topic-list">
+        <span>RSA Algorithm</span><span>Diffie-Hellman</span><span>ECC</span>
+        <span>Hash Functions</span><span>MD5</span><span>SHA-1</span><span>MAC</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is RSA? Full form?</div>
+            <div class="q-body">
+              <ul>
+                <li>RSA = Rivest, Shamir, Adleman</li>
+                <li>Most widely used asymmetric algorithm</li>
+                <li>Based on difficulty of factoring large numbers</li>
+                <li>Uses: Public key (encrypt) + Private key (decrypt)</li>
+                <li>Key sizes: 1024, 2048, 4096 bits</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is a Hash Function?</div>
+            <div class="q-body">
+              <ul>
+                <li>One-way function: input → fixed-size output (hash)</li>
+                <li>Cannot be reversed (irreversible)</li>
+                <li>Same input → always same hash</li>
+                <li>Used for: password storage, digital signatures</li>
+                <li>Examples: MD5 (128-bit), SHA-1 (160-bit), SHA-256</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Diffie-Hellman Key Exchange?</div>
+            <div class="q-body">
+              <ul>
+                <li>Method to securely exchange keys over public channel</li>
+                <li>Two parties create a shared secret without sending it</li>
+                <li>Based on discrete logarithm problem</li>
+                <li>Vulnerable to Man-in-the-Middle attack alone</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 RSA Algorithm Steps (simplified)</div>
+            <div class="q-body">
+              <ol>
+                <li>Choose two large primes p and q</li>
+                <li>Calculate n = p × q</li>
+                <li>Calculate φ(n) = (p-1)(q-1)</li>
+                <li>Choose e: 1 &lt; e &lt; φ(n), gcd(e, φ(n)) = 1 → Public Key (e, n)</li>
+                <li>Calculate d: d × e ≡ 1 mod φ(n) → Private Key (d, n)</li>
+                <li><b>Encrypt:</b> C = M^e mod n</li>
+                <li><b>Decrypt:</b> M = C^d mod n</li>
+              </ol>
+              <div class="flash-note">💡 Public key = (e, n) · Private key = (d, n)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NS CHAPTER 5 -->
+    <div class="chapter-block" id="ns-ch5">
+      <div class="chapter-title">Chapter 5: Web Security Applications <span class="weight-badge">W: 23%</span></div>
+      <div class="topic-list">
+        <span>Digital Signature</span><span>PGP</span><span>S/MIME</span>
+        <span>IPSec</span><span>SSL/TLS</span><span>HTTPS</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is SSL/TLS?</div>
+            <div class="q-body">
+              <ul>
+                <li>SSL = Secure Sockets Layer (older, deprecated)</li>
+                <li>TLS = Transport Layer Security (modern version of SSL)</li>
+                <li>Provides: Encryption, Authentication, Integrity</li>
+                <li>Used in HTTPS (HTTP + TLS)</li>
+                <li>Port: 443 for HTTPS</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is a Digital Signature?</div>
+            <div class="q-body">
+              <ul>
+                <li>Proves authenticity and integrity of a message</li>
+                <li>Created with sender's Private Key</li>
+                <li>Verified with sender's Public Key</li>
+                <li>Provides: Non-repudiation (sender can't deny sending)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 HTTPS vs HTTP</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>HTTP</th><th>HTTPS</th></tr>
+                <tr><td>No encryption</td><td>Encrypted (TLS)</td></tr>
+                <tr><td>Port 80</td><td>Port 443</td></tr>
+                <tr><td>Not secure</td><td>Secure</td></tr>
+                <tr><td>No certificate</td><td>SSL/TLS certificate</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is PGP (Pretty Good Privacy)?</div>
+            <div class="q-body">
+              <ul>
+                <li>Encryption program for emails and files</li>
+                <li>Combines symmetric + asymmetric encryption</li>
+                <li>Provides: Confidentiality + Authentication + Integrity</li>
+                <li>Uses public key infrastructure (PKI)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">SSL Handshake Process</div>
+            <div class="q-body">
+              <ol>
+                <li>Client Hello → server (supported cipher suites)</li>
+                <li>Server Hello → client (chosen cipher + certificate)</li>
+                <li>Client verifies certificate</li>
+                <li>Client sends encrypted session key</li>
+                <li>Both use session key for communication</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NS CHAPTER 6 -->
+    <div class="chapter-block" id="ns-ch6">
+      <div class="chapter-title">Chapter 6: Operating System Security <span class="weight-badge">W: 14%</span></div>
+      <div class="topic-list">
+        <span>Intrusion Detection</span><span>Intruder Types</span><span>IDS</span>
+        <span>Password Management</span><span>Malicious Software</span><span>Viruses</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Types of Intruders</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Masquerader</b> – Uses another user's identity</li>
+                <li><b>Misfeasor</b> – Authorized user misusing access</li>
+                <li><b>Clandestine User</b> – Admin who bypasses controls</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Types of Malicious Software (Malware)</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Virus</b> – Attaches to files, spreads when run</li>
+                <li><b>Worm</b> – Self-replicates over network</li>
+                <li><b>Trojan Horse</b> – Looks useful, does harm</li>
+                <li><b>Ransomware</b> – Locks files, demands payment</li>
+                <li><b>Spyware</b> – Secretly monitors user activity</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Intrusion Detection System (IDS)</div>
+            <div class="q-body">
+              <ul>
+                <li>IDS = system that monitors network for attacks</li>
+                <li>Types:
+                  <ul>
+                    <li><b>Statistical Anomaly</b> – Detects abnormal behavior</li>
+                    <li><b>Rule-Based</b> – Uses predefined attack patterns</li>
+                  </ul>
+                </li>
+                <li>IDS only DETECTS, does not prevent</li>
+                <li>IPS (Intrusion Prevention System) = detects + blocks</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARTIFICIAL INTELLIGENCE ===== -->
+  <section id="ai" class="page">
+    <div class="section-header">
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+      <div>
+        <h2>🤖 Artificial Intelligence</h2>
+        <p class="section-meta">Exam: 22 Apr (Wed) · 10:30 AM · 150 min · Code: 03610383</p>
+      </div>
+    </div>
+
+    <div class="chapter-index">
+      <h4>📋 Quick Chapter Index</h4>
+      <div class="chapter-pills">
+        <a href="#ai-ch1" class="pill">1. Intro to Machine Learning</a>
+        <a href="#ai-ch2" class="pill">2. Types of ML</a>
+        <a href="#ai-ch3" class="pill">3. Basic of AI</a>
+        <a href="#ai-ch4" class="pill">4. Search Techniques</a>
+        <a href="#ai-ch5" class="pill">5. Knowledge Representation</a>
+      </div>
+    </div>
+
+    <!-- AI CHAPTER 1 -->
+    <div class="chapter-block" id="ai-ch1">
+      <div class="chapter-title">Chapter 1: Introduction to Machine Learning <span class="weight-badge">W: 21%</span></div>
+      <div class="topic-list">
+        <span>Human vs Machine Learning</span><span>Types of ML</span>
+        <span>ML Applications</span><span>ML Tools & Technology</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Machine Learning?</div>
+            <div class="q-body">
+              <ul>
+                <li>ML = computers learning from data without explicit programming</li>
+                <li>System improves performance with experience</li>
+                <li>Sub-field of Artificial Intelligence</li>
+                <li>Types: Supervised, Unsupervised, Reinforcement</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Applications of Machine Learning</div>
+            <div class="q-body">
+              <ul>
+                <li>Email spam detection</li>
+                <li>Face recognition</li>
+                <li>Netflix/YouTube recommendations</li>
+                <li>Medical diagnosis</li>
+                <li>Fraud detection in banking</li>
+                <li>Self-driving cars</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI CHAPTER 2 -->
+    <div class="chapter-block" id="ai-ch2">
+      <div class="chapter-title">Chapter 2: Types of Machine Learning <span class="weight-badge">W: 21%</span></div>
+      <div class="topic-list">
+        <span>Supervised Learning</span><span>Regression</span><span>Classification</span>
+        <span>KNN</span><span>Decision Trees</span><span>Naive Bayes</span><span>SVM</span>
+        <span>Unsupervised Learning</span><span>K-Means</span><span>PCA</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Supervised vs Unsupervised vs Reinforcement Learning</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Type</th><th>Data</th><th>Example</th></tr>
+                <tr><td>Supervised</td><td>Labeled data</td><td>Spam detection</td></tr>
+                <tr><td>Unsupervised</td><td>Unlabeled data</td><td>Customer grouping</td></tr>
+                <tr><td>Reinforcement</td><td>Reward/Penalty</td><td>Game playing AI</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is KNN (K-Nearest Neighbors)?</div>
+            <div class="q-body">
+              <ul>
+                <li>Classifies data based on K nearest data points</li>
+                <li>Majority vote of neighbors = class of new point</li>
+                <li>No training phase — "lazy learner"</li>
+                <li>K = number of neighbors (usually odd number)</li>
+                <li>Distance used: Euclidean distance</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Naive Bayes?</div>
+            <div class="q-body">
+              <ul>
+                <li>Probabilistic classifier based on Bayes' Theorem</li>
+                <li>"Naive" = assumes all features are independent</li>
+                <li>P(class|data) = P(data|class) × P(class) / P(data)</li>
+                <li>Best for: text classification, spam detection</li>
+                <li>Fast and simple</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is K-Means Clustering?</div>
+            <div class="q-body">
+              <ul>
+                <li>Unsupervised algorithm to group data into K clusters</li>
+                <li>Steps:
+                  <ol>
+                    <li>Choose K random centroids</li>
+                    <li>Assign each point to nearest centroid</li>
+                    <li>Recalculate centroid positions</li>
+                    <li>Repeat until no change</li>
+                  </ol>
+                </li>
+                <li>K = number of clusters (chosen by user)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Linear Regression vs Logistic Regression</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Linear Regression</th><th>Logistic Regression</th></tr>
+                <tr><td>Predicts continuous values</td><td>Predicts categories (0 or 1)</td></tr>
+                <tr><td>Output: number</td><td>Output: probability (0–1)</td></tr>
+                <tr><td>Example: House price</td><td>Example: Pass/Fail</td></tr>
+                <tr><td>Uses straight line</td><td>Uses sigmoid curve</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is SVM (Support Vector Machine)?</div>
+            <div class="q-body">
+              <ul>
+                <li>Classification algorithm using hyperplane to separate classes</li>
+                <li>Finds best margin between classes (maximum margin classifier)</li>
+                <li>Support Vectors = data points closest to hyperplane</li>
+                <li>Can handle linear and non-linear data (using kernels)</li>
+                <li>Kernels: Linear, RBF (Radial Basis Function), Polynomial</li>
+                <li>Best for: image classification, bioinformatics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI CHAPTER 3 -->
+    <div class="chapter-block" id="ai-ch3">
+      <div class="chapter-title">Chapter 3: Basic of AI <span class="weight-badge">W: 15%</span></div>
+      <div class="topic-list">
+        <span>What is AI</span><span>Types of AI</span><span>AI Problems</span>
+        <span>AI vs ML</span><span>Types of Agents</span><span>Nature of Environments</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Artificial Intelligence?</div>
+            <div class="q-body">
+              <ul>
+                <li>AI = simulation of human intelligence in machines</li>
+                <li>Machines that can think, learn, and solve problems</li>
+                <li>Goal: make computers act like humans</li>
+                <li>Coined by John McCarthy in 1956</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Types of AI (Based on capability)</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Narrow AI (Weak AI)</b> – Designed for one task (Siri, Chess AI)</li>
+                <li><b>General AI (Strong AI)</b> – Can do any intellectual task (theoretical)</li>
+                <li><b>Super AI</b> – Smarter than humans (future concept)</li>
+              </ul>
+              <div class="flash-note">💡 Current AI = Narrow AI only</div>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">AI vs Machine Learning</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>AI</th><th>ML</th></tr>
+                <tr><td>Broader concept</td><td>Subset of AI</td></tr>
+                <tr><td>Simulates intelligence</td><td>Learns from data</td></tr>
+                <tr><td>Rules can be hardcoded</td><td>Learns its own rules</td></tr>
+                <tr><td>Robots, Chess</td><td>Spam filter, Recommendations</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Types of AI Agents</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Agent Type</th><th>How it works</th><th>Example</th></tr>
+                <tr><td>Simple Reflex</td><td>Act on current percept only</td><td>Thermostat</td></tr>
+                <tr><td>Model-Based Reflex</td><td>Has internal model of world</td><td>Car navigation</td></tr>
+                <tr><td>Goal-Based</td><td>Acts to achieve goal</td><td>Chess player</td></tr>
+                <tr><td>Utility-Based</td><td>Maximizes utility/happiness</td><td>Self-driving car</td></tr>
+                <tr><td>Learning Agent</td><td>Learns and improves over time</td><td>Email spam filter</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI CHAPTER 4 -->
+    <div class="chapter-block" id="ai-ch4">
+      <div class="chapter-title">Chapter 4: Search Techniques <span class="weight-badge">W: 15%</span></div>
+      <div class="topic-list">
+        <span>Generate & Test</span><span>Hill Climbing</span><span>Best-First Search</span>
+        <span>Problem Reduction</span><span>Constraint Satisfaction</span><span>Means-Ends Analysis</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Hill Climbing?</div>
+            <div class="q-body">
+              <ul>
+                <li>Search algorithm like climbing a hill to reach peak</li>
+                <li>Always moves to neighbor with highest value</li>
+                <li>Problem: Gets stuck at local maxima (not global max)</li>
+                <li>Solution: Random restart hill climbing</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Best-First Search?</div>
+            <div class="q-body">
+              <ul>
+                <li>Uses heuristic function to choose most promising node</li>
+                <li>Combines advantages of BFS and DFS</li>
+                <li>Uses priority queue, not regular queue</li>
+                <li>A* is a type of best-first search</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Means-Ends Analysis?</div>
+            <div class="q-body">
+              <ul>
+                <li>Strategy to reduce difference between current state and goal</li>
+                <li>Find what action reduces gap the most → apply it</li>
+                <li>Used in GPS (General Problem Solver)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI CHAPTER 5 -->
+    <div class="chapter-block" id="ai-ch5">
+      <div class="chapter-title">Chapter 5: Knowledge Representation & Predicate Logic <span class="weight-badge">W: 28%</span></div>
+      <div class="topic-list">
+        <span>Knowledge Representation</span><span>Mappings</span><span>Predicate Logic</span>
+        <span>Resolution</span><span>Representing Facts</span><span>Instance & ISA</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Knowledge Representation?</div>
+            <div class="q-body">
+              <ul>
+                <li>Storing knowledge in AI system so it can reason</li>
+                <li>Goal: represent real world in a form AI can process</li>
+                <li>Types: Semantic networks, Frames, Predicate Logic, Rules</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Predicate Logic?</div>
+            <div class="q-body">
+              <ul>
+                <li>Formal language to represent facts using predicates</li>
+                <li>Predicate = function that returns true/false</li>
+                <li>Example: Loves(John, Mary) = John loves Mary</li>
+                <li>Quantifiers: ∀ (for all), ∃ (there exists)</li>
+                <li>More expressive than propositional logic</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Issues in Knowledge Representation</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Breadth</b> – Need to represent vast human knowledge</li>
+                <li><b>Depth</b> – Deep knowledge in specific domain needed</li>
+                <li><b>Uncertainty</b> – Handling incomplete/uncertain info</li>
+                <li><b>Efficiency</b> – Must be fast to retrieve and use</li>
+                <li><b>Expressiveness</b> – Must capture complex relationships</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">ISA and Instance relationships</div>
+            <div class="q-body">
+              <ul>
+                <li><b>ISA</b> – "is a kind of" (inheritance). Dog ISA Animal</li>
+                <li><b>Instance</b> – specific object. Buddy Instance-of Dog</li>
+                <li>Used in semantic networks and ontologies</li>
+                <li>ISA allows property inheritance down the hierarchy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIGITAL MARKETING ===== -->
+  <section id="dm" class="page">
+    <div class="section-header">
+      <button class="back-btn" onclick="showSection('home')">← Back</button>
+      <div>
+        <h2>📣 Digital Marketing</h2>
+        <p class="section-meta">Exam: 24 Apr (Fri) · 10:30 AM · 150 min · Code: 03606365</p>
+      </div>
+    </div>
+
+    <div class="chapter-index">
+      <h4>📋 Quick Chapter Index</h4>
+      <div class="chapter-pills">
+        <a href="#dm-ch1" class="pill">1. Intro to Digital Marketing</a>
+        <a href="#dm-ch2" class="pill">2. Website Basics & SEO</a>
+        <a href="#dm-ch3" class="pill">3. Social Media Marketing</a>
+        <a href="#dm-ch4" class="pill">4. Email Marketing & Lead Gen</a>
+      </div>
+    </div>
+
+    <!-- DM CHAPTER 1 -->
+    <div class="chapter-block" id="dm-ch1">
+      <div class="chapter-title">Chapter 1: Introduction to Digital Marketing <span class="weight-badge">W: 15%</span></div>
+      <div class="topic-list">
+        <span>Overview</span><span>DM Channels</span><span>DM Strategy</span>
+        <span>Challenges</span><span>Intro to Analytics</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Digital Marketing?</div>
+            <div class="q-body">
+              <ul>
+                <li>Marketing products/services using digital technologies</li>
+                <li>Channels: Internet, social media, email, mobile apps</li>
+                <li>Advantage: Measurable, targeted, cost-effective</li>
+                <li>Different from traditional marketing (TV, newspaper)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Digital Marketing Channels</div>
+            <div class="q-body">
+              <ul>
+                <li>SEO – Search Engine Optimization</li>
+                <li>SEM – Search Engine Marketing (paid ads)</li>
+                <li>SMM – Social Media Marketing</li>
+                <li>Email Marketing</li>
+                <li>Content Marketing</li>
+                <li>Affiliate Marketing</li>
+                <li>Influencer Marketing</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is Digital Analytics?</div>
+            <div class="q-body">
+              <ul>
+                <li>Measuring, analyzing digital marketing data</li>
+                <li>Tracks: website visitors, bounce rate, conversions</li>
+                <li>Tools: Google Analytics, Facebook Insights</li>
+                <li>KPIs: CTR, CPC, ROI, Conversion Rate</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Traditional Marketing vs Digital Marketing</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Traditional</th><th>Digital</th></tr>
+                <tr><td>TV, Radio, Print</td><td>Internet, Social Media</td></tr>
+                <tr><td>Expensive</td><td>Cost-effective</td></tr>
+                <tr><td>Hard to measure</td><td>Easily measurable</td></tr>
+                <tr><td>One-way communication</td><td>Two-way interaction</td></tr>
+                <tr><td>Local reach</td><td>Global reach</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DM CHAPTER 2 -->
+    <div class="chapter-block" id="dm-ch2">
+      <div class="chapter-title">Chapter 2: Website Basics & SEO Fundamentals <span class="weight-badge">W: 30%</span></div>
+      <div class="topic-list">
+        <span>Website Development</span><span>Web Design</span><span>UX</span>
+        <span>SEO Introduction</span><span>Website Performance</span><span>SEO Technical</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is SEO?</div>
+            <div class="q-body">
+              <ul>
+                <li>SEO = Search Engine Optimization</li>
+                <li>Process of improving website ranking on Google/Bing</li>
+                <li>Goal: appear on page 1 without paying</li>
+                <li>Types: On-page SEO, Off-page SEO, Technical SEO</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">On-page vs Off-page SEO</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>On-page SEO</th><th>Off-page SEO</th></tr>
+                <tr><td>Done on website itself</td><td>Done outside website</td></tr>
+                <tr><td>Keywords, title tags</td><td>Backlinks, social shares</td></tr>
+                <tr><td>Content quality</td><td>Domain authority</td></tr>
+                <tr><td>Meta descriptions</td><td>Guest posting</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What is UX (User Experience)?</div>
+            <div class="q-body">
+              <ul>
+                <li>Overall experience of user while using website/app</li>
+                <li>Focuses on: ease of use, speed, design, navigation</li>
+                <li>Good UX = lower bounce rate = better SEO</li>
+                <li>UX ≠ UI (UI is just the visual design)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 SEO Technical Approaches</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Keyword Research</b> – Find words users search for</li>
+                <li><b>Meta Tags</b> – Title, description for each page</li>
+                <li><b>Sitemap</b> – XML file showing site structure to Google</li>
+                <li><b>robots.txt</b> – Tell search engines what to index</li>
+                <li><b>Page Speed</b> – Faster = better ranking</li>
+                <li><b>Mobile-Friendly</b> – Responsive design required</li>
+                <li><b>HTTPS</b> – Secure site ranks better</li>
+                <li><b>Backlinks</b> – Other sites linking to you = authority</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DM CHAPTER 3 -->
+    <div class="chapter-block" id="dm-ch3">
+      <div class="chapter-title">Chapter 3: Social Media Marketing & Content Strategy <span class="weight-badge">W: 35%</span></div>
+      <div class="topic-list">
+        <span>What is SMM</span><span>SMM Strategies</span><span>Advertising & Campaigns</span>
+        <span>SMM Analytics</span><span>Content Creation</span><span>Content Marketing Types</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Social Media Marketing (SMM)?</div>
+            <div class="q-body">
+              <ul>
+                <li>Using social platforms to promote products/services</li>
+                <li>Platforms: Facebook, Instagram, Twitter, LinkedIn, YouTube</li>
+                <li>Goal: increase brand awareness, drive traffic, get leads</li>
+                <li>Involves: organic posts + paid advertisements</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Types of Content Marketing</div>
+            <div class="q-body">
+              <ul>
+                <li>Blog Posts & Articles</li>
+                <li>Videos (YouTube, Reels)</li>
+                <li>Infographics</li>
+                <li>Podcasts</li>
+                <li>Ebooks & Whitepapers</li>
+                <li>Webinars</li>
+                <li>Case Studies</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">What are Social Media KPIs?</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Reach</b> – Number of people who saw post</li>
+                <li><b>Engagement Rate</b> – Likes, comments, shares / reach</li>
+                <li><b>CTR</b> – Click Through Rate on ads</li>
+                <li><b>Follower Growth</b> – New followers over time</li>
+                <li><b>Conversion Rate</b> – % who took desired action</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m4">4M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 Content Strategy — Key Points</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Define audience</b> – Who are you targeting? Age, interests?</li>
+                <li><b>Set goals</b> – Brand awareness? Sales? Traffic?</li>
+                <li><b>Content calendar</b> – Plan posts in advance</li>
+                <li><b>Platform selection</b> – Instagram for visuals, LinkedIn for B2B</li>
+                <li><b>Content types</b> – Mix of videos, images, stories</li>
+                <li><b>Consistency</b> – Post regularly</li>
+                <li><b>Analytics review</b> – Check what works, improve</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DM CHAPTER 4 -->
+    <div class="chapter-block" id="dm-ch4">
+      <div class="chapter-title">Chapter 4: Email Marketing & Lead Generation <span class="weight-badge">W: 20%</span></div>
+      <div class="topic-list">
+        <span>Intro to Email Marketing</span><span>Email Campaigns</span>
+        <span>Lead Generation</span><span>Email Funnels</span><span>Personalization</span>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m2">2M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Email Marketing?</div>
+            <div class="q-body">
+              <ul>
+                <li>Sending commercial emails to a list of subscribers</li>
+                <li>Highest ROI of all digital channels</li>
+                <li>Types: Newsletters, promotional, transactional emails</li>
+                <li>Tools: Mailchimp, HubSpot, Constant Contact</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">🔥 What is Lead Generation?</div>
+            <div class="q-body">
+              <ul>
+                <li>Process of attracting and collecting potential customers</li>
+                <li>Lead = person interested in your product</li>
+                <li>Methods: Forms, landing pages, free offers (ebooks)</li>
+                <li>Lead Funnel: Awareness → Interest → Decision → Action</li>
+              </ul>
+            </div>
+          </div>
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Email Personalization & Automation</div>
+            <div class="q-body">
+              <ul>
+                <li><b>Personalization</b> – Using name, preferences in emails</li>
+                <li><b>Segmentation</b> – Group subscribers by behavior/interest</li>
+                <li><b>Automation</b> – Auto-send emails based on triggers</li>
+                <li>Example: Welcome email when user signs up</li>
+                <li>Abandoned cart email when user leaves without buying</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-marks-row">
+        <span class="mark-badge m3">3M</span>
+        <div class="q-list">
+          <div class="q-item" onclick="toggleQ(this)">
+            <div class="q-head">Email Marketing Metrics</div>
+            <div class="q-body">
+              <table class="mini-table">
+                <tr><th>Metric</th><th>Meaning</th></tr>
+                <tr><td>Open Rate</td><td>% who opened email</td></tr>
+                <tr><td>Click Rate (CTR)</td><td>% who clicked link in email</td></tr>
+                <tr><td>Bounce Rate</td><td>% emails not delivered</td></tr>
+                <tr><td>Unsubscribe Rate</td><td>% who opted out</td></tr>
+                <tr><td>Conversion Rate</td><td>% who completed desired action</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
